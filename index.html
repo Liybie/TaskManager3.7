@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>My Task Manager</h1>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <button id="open-form-window">+ Add Task</button>
+      <button id="open-finished-window" class="finished-btn">Completed</button>
+    </div>
+
+    <!-- Task Sections -->
+    <div class="task-sections">
+      <div class="task-category high">
+        <h2>High Priority</h2>
+        <div id="high-tasks" class="task-list"></div>
+      </div>
+      <div class="task-category medium">
+        <h2>Medium Priority</h2>
+        <div id="medium-tasks" class="task-list"></div>
+      </div>
+      <div class="task-category low">
+        <h2>Low Priority</h2>
+        <div id="low-tasks" class="task-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Task Window -->
+  <div id="form-window" class="window">
+    <div class="window-box">
+      <span id="close-form-window" class="close">&times;</span>
+      <h2>Add New Task</h2>
+      <form id="task-form" class="task-form">
+        <label for="due-date">Due Date:</label>
+        <input type="date" id="due-date" required>
+
+        <label for="task-desc">Task:</label>
+        <input type="text" id="task-desc" placeholder="Enter task description" required>
+
+        <label for="urgency">Priority:</label>
+        <select id="urgency" required>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+
+        <div class="form-actions">
+          <button type="submit">Add Task</button>
+          <button type="button" id="undo-btn" class="delete-btn">Undo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Completed Tasks Window -->
+  <div id="finished-window" class="window">
+    <div class="window-box">
+      <span id="close-finished-window" class="close">&times;</span>
+      <h2>Completed Tasks</h2>
+      <div id="finished-tasks" class="task-list"></div>
+    </div>
+  </div>
+
+  <!-- Task Details Window -->
+  <div id="details-window" class="window">
+    <div class="window-box">
+      <span id="close-details-window" class="close">&times;</span>
+      <h2>Task Details</h2>
+      <p id="details-desc"></p>
+      <p id="details-date"></p>
+      <p id="details-urgency"></p>
+
+      <div class="details-actions">
+        <button id="mark-finished-btn" class="complete-btn">Mark as Completed</button>
+        <button id="restore-task-btn" class="complete-btn" style="display:none;">Restore Task</button>
+        <button id="delete-task-btn" class="delete-btn">Delete Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Window -->
+  <div id="delete-confirm-window" class="window">
+    <div class="window-box">
+      <h3>Confirm Deletion</h3>
+      <p>Are you sure you want to delete this task?</p>
+      <div class="details-actions">
+        <button id="confirm-delete-btn" class="delete-btn">Yes, Delete</button>
+        <button id="cancel-delete-btn" class="complete-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/script.js"></script>
+</body>
+</html>
